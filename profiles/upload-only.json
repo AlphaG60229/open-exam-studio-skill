@@ -1,0 +1,18 @@
+{
+  "profile_id": "upload-only",
+  "name": "鎖定上傳檔案（最嚴格模式）",
+  "version": "1.0.0",
+  "description": "僅允許依據使用者上傳或貼上的 PDF、講義、筆記或官方題庫出題，禁止混入任何外部知識或未在檔案內出現的數字。",
+  "allowed_domains": [],
+  "require_fields": [
+    "source.label",
+    "source.ref",
+    "source.quote",
+    "source.checked_date"
+  ],
+  "rules": [
+    "每題 source.status 必須為 'upload'。",
+    "source.label 填寫檔名，source.ref 填寫頁碼或章節。",
+    "若檔案缺少依據，直接略過不出題並於回覆中列出未覆蓋範圍。"
+  ]
+}

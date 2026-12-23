@@ -1,0 +1,61 @@
+{
+  "profile_id": "tw-ehs",
+  "name": "台灣職業安全衛生（EHS）官方來源包",
+  "version": "1.0.1",
+  "description": "台灣職安衛法規、職業安全衛生管理乙級／甲級術科及職業衛生相關考試的官方白名單來源設定。",
+  "allowed_domains": [
+    "law.moj.gov.tw",
+    "laws.mol.gov.tw",
+    "www.osha.gov.tw",
+    "osha.gov.tw",
+    "www.wdasec.gov.tw",
+    "wdasec.gov.tw",
+    "www.ilosh.gov.tw",
+    "ilosh.gov.tw",
+    "www.mol.gov.tw",
+    "mol.gov.tw"
+  ],
+  "require_fields": [
+    "source.label",
+    "source.ref",
+    "source.url",
+    "source.quote",
+    "source.checked_date"
+  ],
+  "common_laws": [
+    {
+      "name": "職業安全衛生法",
+      "pcode": "N0060001"
+    },
+    {
+      "name": "職業安全衛生法施行細則",
+      "pcode": "N0060002"
+    },
+    {
+      "name": "勞工作業場所容許暴露標準",
+      "pcode": "N0060004"
+    },
+    {
+      "name": "職業安全衛生設施規則",
+      "pcode": "N0060009"
+    },
+    {
+      "name": "勞工健康保護規則",
+      "pcode": "N0060022"
+    },
+    {
+      "name": "缺氧症預防規則",
+      "url": "https://laws.mol.gov.tw/FLAW/PrintFLAWDAT0201.aspx?id=FL015032"
+    },
+    {
+      "name": "高溫作業勞工作息時間標準",
+      "url": "https://laws.mol.gov.tw/FLAW/PrintFLAWDAT0202.aspx?id=FL015019"
+    }
+  ],
+  "rules": [
+    "凡涉及罰則、人數門檻、年限、溫度／分貝／濃度等數值，必須逐字引用現行有效條文。",
+    "若法規屬修正公告但尚未施行（分批施行），必須填寫 source.effective_date，並以 amendment 欄位區分修正前與修正後。",
+    "計算題（如噪音劑量／TWA、WBGT、FR／SR／FSI、ppm 與 mg/m³ 換算）禁止心算，必須先列公式與驗算步驟。",
+    "若當下無法檢索到白名單官方原文，一律標註 source.status = 'needs_review'，不得以記憶冒充 verified。"
+  ]
+}

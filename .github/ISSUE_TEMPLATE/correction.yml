@@ -1,0 +1,21 @@
+name: 題目勘誤 / Question correction
+description: 回報題目、答案或法條錯誤 / Report a wrong question, answer or citation
+body:
+  - type: input
+    id: question
+    attributes:
+      label: 題庫與題目 ID / Bank and question ID
+    validations:
+      required: true
+  - type: textarea
+    id: original
+    attributes:
+      label: 有誤的原句 / Text that is wrong
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: 建議依據的官方網址與條號 / Official source URL and article
+    validations:
+      required: true

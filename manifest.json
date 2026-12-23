@@ -1,0 +1,22 @@
+{
+  "name": "open-exam-studio",
+  "version": "1.2.0",
+  "updated_at": "2026-12-22",
+  "default_style": "paper",
+  "available_styles": [
+    "paper",
+    "linear",
+    "focus"
+  ],
+  "profiles": [
+    "profiles/upload-only.json",
+    "profiles/tw-ehs.json"
+  ],
+  "demo_bank": {
+    "id": "tw-ehs-demo-v1",
+    "title": "職安衛術科示範題組",
+    "embedded_in": "index.html",
+    "questions_count": 6,
+    "last_checked": "2026-12-22"
+  }
+}

@@ -1,0 +1,152 @@
+{
+  "schema_version": "1.0.0",
+  "meta": {
+    "id": "confined-space-demo",
+    "title": "局限空間作業練習",
+    "subtitle": "依講義出題，每一題都附原文出處。",
+    "version": "1.0.0",
+    "source_mode": "upload_only",
+    "profile_id": "upload-only",
+    "updated_at": "2026-12-23"
+  },
+  "questions": [
+    {
+      "id": "cs-01",
+      "type": "single",
+      "topic": "進入前",
+      "stem": "空氣中氧氣濃度低於多少，就屬於缺氧狀態？",
+      "options": [
+        "16%",
+        "18%",
+        "21%",
+        "23%"
+      ],
+      "answer": 1,
+      "explanation": "未滿 18% 即為缺氧，進入前必須先測定。",
+      "source": {
+        "status": "upload",
+        "label": "局限空間作業講義.md",
+        "ref": "第 2 節",
+        "quote": "空氣中氧氣濃度未滿 18% 屬於缺氧狀態。",
+        "checked_date": "2026-12-23"
+      }
+    },
+    {
+      "id": "cs-02",
+      "type": "multi",
+      "topic": "進入前",
+      "stem": "下列哪些人可以簽署進入許可？",
+      "options": [
+        "雇主",
+        "工作場所負責人",
+        "現場作業主管",
+        "任何一位作業人員"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "許可須由有權責的人簽署，簽署後始得進入。",
+      "source": {
+        "status": "upload",
+        "label": "局限空間作業講義.md",
+        "ref": "第 2 節",
+        "quote": "進入許可由雇主、工作場所負責人或現場作業主管簽署後，始得進入。",
+        "checked_date": "2026-12-23"
+      }
+    },
+    {
+      "id": "cs-03",
+      "type": "fill",
+      "topic": "通風換氣",
+      "stem": "儲槽體積 60 立方公尺，送風量每分鐘 20 立方公尺，換氣 5 次需要幾分鐘？",
+      "answer": 15,
+      "tolerance": 0,
+      "unit": "分鐘",
+      "steps": [
+        "換氣時間 ＝ 60 × 5 ÷ 20",
+        "＝ 300 ÷ 20 ＝ 15 分鐘"
+      ],
+      "explanation": "先算總換氣量 300 立方公尺，再除以送風量。",
+      "source": {
+        "status": "upload",
+        "label": "局限空間作業講義.md",
+        "ref": "第 3 節",
+        "quote": "換氣時間（分鐘）＝ 空間體積 × 換氣次數 ÷ 送風量。",
+        "checked_date": "2026-12-23"
+      }
+    },
+    {
+      "id": "cs-04",
+      "type": "tf",
+      "topic": "作業中",
+      "stem": "同事在槽內昏倒時，可以先憋氣進去把人拉出來。",
+      "answer": false,
+      "explanation": "未佩戴適當呼吸防護具不得進入，否則救援者也會倒下。",
+      "source": {
+        "status": "upload",
+        "label": "局限空間作業講義.md",
+        "ref": "第 4 節",
+        "quote": "發生事故時，未佩戴適當呼吸防護具者不得進入搶救。",
+        "checked_date": "2026-12-23"
+      }
+    },
+    {
+      "id": "cs-05",
+      "type": "essay",
+      "topic": "作業中",
+      "stem": "明天要派人清理污水池，請寫出進入前與作業中必做的 4 件事。",
+      "hint": "依時間順序想：測定、許可、換氣、人員管制。",
+      "model_answer": "1. 測定氧氣與危害物質濃度，作業期間連續確認。\n2. 許可由有權責者簽署後才進入。\n3. 依空間體積計算並完成通風換氣。\n4. 進出點名登記，外部有監視人員。",
+      "rubric": [
+        {
+          "criterion": "測定氧氣與危害物質，並連續確認",
+          "points": 5,
+          "keywords": [
+            "測定",
+            "氧氣",
+            "連續"
+          ],
+          "law_ref": "講義第 2 節"
+        },
+        {
+          "criterion": "進入許可經權責人員簽署",
+          "points": 5,
+          "keywords": [
+            "許可",
+            "簽署"
+          ],
+          "law_ref": "講義第 2 節"
+        },
+        {
+          "criterion": "完成通風換氣",
+          "points": 5,
+          "keywords": [
+            "通風",
+            "換氣"
+          ],
+          "law_ref": "講義第 3 節"
+        },
+        {
+          "criterion": "進出點名登記，外部有監視人員",
+          "points": 5,
+          "keywords": [
+            "點名",
+            "登記",
+            "監視"
+          ],
+          "law_ref": "講義第 4 節"
+        }
+      ],
+      "explanation": "四件事都要在派工前安排好。",
+      "source": {
+        "status": "upload",
+        "label": "局限空間作業講義.md",
+        "ref": "第 4 節",
+        "quote": "人員進出應確認並點名登記，外部應有監視人員保持聯繫。",
+        "checked_date": "2026-12-23"
+      }
+    }
+  ]
+}
