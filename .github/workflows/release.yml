@@ -15,6 +15,9 @@ jobs:
       - run: python scripts/validate_bank.py index.html
       - run: python scripts/build_skill.py
       - run: |
-          gh release create "$GITHUB_REF_NAME" dist/open-exam-studio-skill.zip index.html --title "$GITHUB_REF_NAME" --notes "一般使用者請下載 open-exam-studio-skill.zip，拖進 AI 聊天視窗即可。更新內容見 CHANGELOG.md。 / Most people only need open-exam-studio-skill.zip: drop it into your AI chat."
+          # The release already exists when the tag was made on the GitHub website.
+          gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1 || \
+            gh release create "$GITHUB_REF_NAME" --title "$GITHUB_REF_NAME" --notes "一般使用者請下載 open-exam-studio-skill.zip，拖進 AI 聊天視窗即可。更新內容見 CHANGELOG.md。 / Most people only need open-exam-studio-skill.zip: drop it into your AI chat."
+          gh release upload "$GITHUB_REF_NAME" dist/open-exam-studio-skill.zip index.html --clobber
         env:
           GH_TOKEN: ${{ github.token }}
