@@ -14,6 +14,8 @@ Free, any subject, no sign-up. Your answers stay in your browser.
 2. **Drop it into your AI chat** and say "Use this to write questions for me."
 3. **Pick a starting point:** attach your own notes, or just name a topic.
 
+**Your AI won't take a ZIP?** Unzip it and send only `SKILL.md`. It holds all the rules and the format needed to write questions.
+
 The AI gives you a web page file to open and practise with. If it can only reply with text, save the question bank as a `.json` file, open `index.html` from the ZIP, and import the bank with the 題庫 (question bank) button at the top right.
 
 > A Skill is an instruction manual for the AI. This one covers how to write questions, how to cite sources, and what to do when no source can be found. Any AI that can read attachments is worth trying, though results vary by platform.

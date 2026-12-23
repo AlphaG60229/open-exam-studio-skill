@@ -9,6 +9,7 @@
 - 修正勾選采分點或展開參考答案時，頁面會跳回上方。
 - 新增 `scripts/build_artifact.py`，產生可發布為 Artifact 的版本。
 
+- `SKILL.md` 內建完整題庫格式，只傳這一個檔也能出題。
 - 新增英文說明與 MIT 授權。
 
 *Claude can grade essays in the Artifact version. Added the small Skill package for AI chats, in-page dialogs, English docs and the MIT license. Fixed the page jumping to the top after ticking a rubric item.*

@@ -75,6 +75,54 @@ description: 把教材、PDF、筆記或官方法規轉成附來源引文的題�
 
 ---
 
+## 題庫格式（只拿到這份 md 時，照這裡輸出）
+
+沒有 `schema.json` 也能出題。欄位名稱與結構必須與下例相同，五種題型各示範一題；`answer` 的選項索引從 0 開始，日期用 `YYYY-MM-DD`，`id` 不可重複。
+
+```json
+{
+  "schema_version": "1.0.0",
+  "meta": {
+    "id": "my-bank", "title": "題庫名稱", "subtitle": "一句話說明", "version": "1.0.0",
+    "source_mode": "upload_only", "profile_id": "upload-only", "updated_at": "2026-01-01"
+  },
+  "questions": [
+    {
+      "id": "q-01", "type": "single", "topic": "主題", "stem": "單選題幹？",
+      "options": ["甲", "乙", "丙", "丁"], "answer": 1, "explanation": "解析",
+      "source": { "status": "upload", "label": "講義.pdf", "ref": "第 3 頁", "quote": "原文短引句", "checked_date": "2026-01-01" }
+    },
+    {
+      "id": "q-02", "type": "multi", "topic": "主題", "stem": "複選題幹？",
+      "options": ["甲", "乙", "丙", "丁"], "answer": [0, 2], "explanation": "解析",
+      "source": { "status": "upload", "label": "講義.pdf", "ref": "第 4 頁", "quote": "原文短引句", "checked_date": "2026-01-01" }
+    },
+    {
+      "id": "q-03", "type": "tf", "topic": "主題", "stem": "是非題敘述。",
+      "answer": false, "explanation": "解析",
+      "source": { "status": "upload", "label": "講義.pdf", "ref": "第 5 頁", "quote": "原文短引句", "checked_date": "2026-01-01" }
+    },
+    {
+      "id": "q-04", "type": "fill", "topic": "主題", "stem": "60 × 5 ÷ 20 是多少分鐘？",
+      "answer": 15, "tolerance": 0, "unit": "分鐘", "steps": ["60 × 5 ＝ 300", "300 ÷ 20 ＝ 15"], "explanation": "解析",
+      "source": { "status": "upload", "label": "講義.pdf", "ref": "第 6 頁", "quote": "原文短引句", "checked_date": "2026-01-01" }
+    },
+    {
+      "id": "q-05", "type": "essay", "topic": "主題", "stem": "申論題幹？", "hint": "破題提示",
+      "model_answer": "參考答案", "explanation": "解析",
+      "rubric": [{ "criterion": "得分點", "points": 10, "keywords": ["關鍵字一", "關鍵字二"], "law_ref": "第 7 頁" }],
+      "source": { "status": "upload", "label": "講義.pdf", "ref": "第 7 頁", "quote": "原文短引句", "checked_date": "2026-01-01" }
+    }
+  ]
+}
+```
+
+- **只有主題、沒有檔案時**：`source_mode` 用 `allowlist`。能開啟官方網頁核對時，`status` 填 `verified` 並附 `url`（https）；不能上網或沒核對到，一律填 `needs_review`，`quote` 寫「待查核」，不可編造引文。
+- **修過法的題目**：另加 `"amendment": { "before": "…", "after": "…", "effective_date": "…" }`。
+- **沒有 `index.html` 可交付時**：輸出完整 JSON，並請使用者到專案的 Releases 下載 `index.html` 來匯入：`https://github.com/AlphaG60229/open-exam-studio-skill/releases/latest`。
+
+---
+
 ## 步驟四：資安與離線紅線
 
 1. **零外連**：不得加入任何 CDN、外部字型、遠端 JS、圖片外連或分析追蹤碼。

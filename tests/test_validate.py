@@ -23,6 +23,13 @@ class ValidateTest(unittest.TestCase):
         self.assertEqual((errors, warnings), ([], []))
         self.assertEqual(v.validate_bank(bank), ([], []))
 
+    def test_format_in_skill_md_is_valid(self):
+        # Some AIs only get SKILL.md, so its example must import as is.
+        text = (ROOT / "SKILL.md").read_text("utf-8")
+        bank = json.loads(text.split("```json\n")[1].split("```")[0])
+        self.assertEqual({q["type"] for q in bank["questions"]}, {"single", "multi", "tf", "fill", "essay"})
+        self.assertEqual(v.validate_bank(bank), ([], []))
+
     def test_rejects_bad_banks(self):
         cases = {
             "invalid single": lambda q, b: q[0].update(answer=True),
